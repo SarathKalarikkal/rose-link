@@ -120,7 +120,14 @@ svg{display:block;overflow:visible}
 #photo svg{position:absolute;left:50%;top:-24px;width:26px;margin-left:-13px;z-index:1}
 .go{display:inline-block;background:#d92d45;color:#fff;font:700 18px/1.3 Figtree,sans-serif;padding:.8em 1.7em;border-radius:99px;transition:transform .2s}
 .go:hover{transform:scale(1.05)}
-#paper .go{margin-top:26px;visibility:hidden}
+/* FIX: the certificate button always stays on the screen */
+#paper .go{display:block;width:fit-content;margin:26px 0 0 auto;position:sticky;bottom:0;z-index:2;box-shadow:0 4px 18px #4a0d2259;visibility:hidden}
+@media (min-width:900px){   /* computers: the whole letter fits on one screen */
+  #letterScene{padding-top:26px;padding-bottom:20px}
+  #paper{width:min(100%,940px);padding:min(4.6vh,44px) 48px;font-size:clamp(18px,3.5vh,29px)}
+  #photo{width:min(42%,50vh);margin-top:-1%}
+  #paper .go{margin-top:-54px}
+}
 #paper.done .go{visibility:visible;animation:pop .6s var(--spring)}
 
 /* ---------- certificate ---------- */
@@ -171,7 +178,7 @@ svg{display:block;overflow:visible}
 }
 @media (max-width:600px){
   #photo{float:none;width:92%;margin:-6px auto 18px}
-  #paper .go{width:100%}
+    #paper .go{width:100%;bottom:0}
 }
 @media (prefers-reduced-motion:reduce){*,*::before{animation:none!important;transition-duration:.01ms!important}}
 </style>
